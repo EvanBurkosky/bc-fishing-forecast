@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+.refresh-*/
+public/assets/edition.js
+public/assets/map-index.js
+public/assets/snapshot.js
+public/assets/weather-bulletins.js
