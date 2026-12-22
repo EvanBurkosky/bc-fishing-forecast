@@ -1,0 +1,53 @@
+<!doctype html><html lang="en-CA" data-runtime="static"><head><meta name="referrer" content="no-referrer"><link rel="icon" href="./assets/coast.svg" type="image/svg+xml"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102f39"><title>Logbook · B.C. Fishing Forecast</title><link rel="stylesheet" href="./assets/atlas.css"><script defer src="./assets/navigation.js"></script><script defer src="./assets/logbook.js"></script><script defer src="./assets/page-assistant.js"></script><script defer src="./assets/page-assistant-loader.js"></script></head><body data-page="logbook"><a href="#main" class="skip">Skip to Logbook</a><header class="mast"><div class="mast-inner"><a class="wordmark" data-trip-route="home" href="index.html"><span class="emblem" aria-hidden="true">◈</span>B.C. Fishing Forecast</a><nav id="main-nav" aria-label="Main navigation"><a href="index.html" data-trip-route="home">Map & forecast</a><a href="historical-records.html" data-trip-route="records">Historical records</a><a href="news.html" data-trip-route="news">News</a><a href="trip-economics.html" data-trip-route="economics">Trip economics</a><a href="fishery-access.html" data-trip-route="access">Fishery access</a><a href="logbook.html" data-trip-route="logbook" aria-current="page">Logbook</a><a href="membership.html" data-trip-route="membership">Membership</a><details class="more-nav" id="more-nav"><summary id="more-toggle">More</summary><div><a href="marine-research.html" data-trip-route="science">Marine research</a><a href="band-navigator.html" data-trip-route="nations">Band Navigator</a><a href="protection-proposals.html" data-trip-route="protections">Proposals & ticket support</a></div></details></nav><div class="mast-actions"><button type="button" id="agent-toggle" aria-controls="section-agent" aria-expanded="false">Fishing agent</button><button class="menu-btn" id="menu" aria-controls="main-nav" aria-expanded="false">Menu ☰</button></div></div></header><div class="reading-workspace"><main id="main" class="site-content"><section id="field-logs" aria-labelledby="log-title"><div class="log-head"><div class="kicker">Field logs</div><h1 id="log-title">Logbook</h1><p class="lede">Use your private logbook to upload photos, transcribe pages and open saved catches.</p><p><a class="account-link" href="https://bc-fishing-forecast.greykumquat131.chatgpt.site/logbook" target="_blank" rel="noopener noreferrer">Open my private logbook ↗</a></p><p class="note">You can also test CSV files below. Your files stay in this browser.</p></div>
+<details class="panel vessel-backtest" id="vessel-backtest"><summary><strong>Test my catches</strong></summary>
+<p>See how earlier logbook entries would have predicted your later catches. Include the sets where you caught nothing.</p>
+<div class="vessel-sources"><label class="field">Use logbook CSV files<input data-field="files" type="file" accept=".csv,text/csv" multiple></label>
+<button class="button light" hidden type="button" data-field="load">Use my saved sets</button></div>
+<details><summary>CSV format</summary><p>Use one row per target species and set. Include vessel, trip, set ID, date, area, species, gear, catch and fishing effort with units. Include zero catches for the target species. Optional observations from before setting can help test conditions.</p>
+<button type="button" class="button light" data-field="template">Download column names</button></details>
+<p class="status" data-field="status" role="status"></p>
+<form data-field="form" hidden><label class="field">Vessel, species and gear<select data-field="series"></select></label>
+<label class="field"><span data-field="threshold-label">Minimum catch for a good set</span><input data-field="threshold" type="number" min="0" step="any" required inputmode="decimal"></label>
+<button type="submit" class="button">Test predictions</button></form>
+<details data-field="plan" hidden><summary><strong>Forecast a planned set</strong></summary>
+<form data-field="plan-form">
+<label class="field">Set date<input data-field="plan-date" type="date" required></label>
+<label class="field">Fishing ground<select data-field="plan-ground" required></select></label>
+<details><summary>Expected conditions</summary><p>Use conditions you expect when setting. Leave unknowns blank.</p>
+<label class="field">Tide<select data-field="tide_phase"><option value="">Unknown</option><option>Ebb</option><option>Flood</option><option>Slack</option></select></label>
+<label class="field">Bottom temperature (°C)<input data-field="bottom_temperature_c" type="number" min="-3" max="35" step="any"></label>
+<label class="field">Surface temperature (°C)<input data-field="sst_c" type="number" min="-3" max="35" step="any"></label>
+<label class="field">Current speed (kn)<input data-field="current_speed_kn" type="number" min="0" max="25" step="any"></label>
+<label class="field">Chlorophyll-a (mg/m³)<input data-field="chlorophyll_mg_m3" type="number" min="0" max="500" step="any"></label>
+<label class="field">Plankton index<input data-field="plankton_index" type="number" min="0" step="any"></label>
+<label class="field">Plankton method and units<input data-field="plankton_unit" type="text"></label>
+<label class="field">Spawning activity observed before setting<select data-field="spawning_observed"><option value="">Unknown</option><option>Yes</option><option>No</option></select></label>
+</details><button class="button" type="submit">Estimate my catch odds</button>
+</form><div data-field="plan-result" aria-live="polite"></div></details>
+<div data-field="report" aria-live="polite"></div></details>
+<p id="app-error" class="app-error" role="alert" hidden></p></main><div class="reading-agent-column" id="reading-agent-column"><aside class="section-agent" id="section-agent" aria-labelledby="section-agent-title" hidden>
+  <header class="section-agent-header"><h2 id="section-agent-title" tabindex="-1">Fishing agent</h2><button type="button" id="section-agent-close" class="agent-panel-close" aria-label="Close fishing agent">Close</button><p id="section-agent-selection" hidden></p></header>
+  <div class="section-agent-body">
+    <p class="section-agent-intro">Ask about a trip or navigate to a page. Fishing questions open on the map with supporting records.</p>
+    <div class="section-agent-log" id="section-agent-log" role="log" aria-label="Agent conversation" aria-live="polite" aria-relevant="additions"></div>
+    <form id="section-agent-form" class="fishing-composer" data-mode="idle">
+    <label class="composer-label" for="section-agent-question">Message</label>
+    <textarea id="section-agent-question" rows="2" maxlength="1000" enterkeyhint="send" placeholder="Ask about fishing…"></textarea>
+    <p class="composer-preview" id="section-agent-preview" hidden></p>
+    <div class="composer-buttons">
+      <button type="button" id="section-agent-mic" class="composer-button" aria-label="Record a message" title="Record a message" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg></button>
+      <button type="button" id="section-agent-resume" class="composer-button" aria-label="Resume microphone" title="Resume microphone" hidden disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg></button>
+      <button type="button" id="section-agent-done" class="composer-button" aria-label="Stop recording and edit" title="Stop recording and edit" hidden disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor" stroke="none"/></svg></button>
+      <button type="submit" id="section-agent-send" class="composer-button composer-primary" aria-label="Send message" title="Send message" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+      <button type="button" id="section-agent-mute" class="composer-button" aria-label="Mute microphone" title="Mute microphone" hidden disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg></button>
+      <button type="button" id="section-agent-end-voice" class="composer-button" aria-label="End hands-free conversation" title="End hands-free conversation" hidden disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor" stroke="none"/></svg></button>
+    </div>
+  </form><output class="composer-status" id="section-agent-status" role="status" aria-live="polite"></output>
+    <details class="section-agent-settings" id="section-agent-settings"><summary>More options</summary>
+      <button type="button" id="section-agent-voice" class="agent-hands-free" disabled>Start hands-free conversation</button>
+      <label for="section-agent-read"><input id="section-agent-read" type="checkbox" checked> Read answers aloud</label>
+      <div class="reply-voice-settings"><label for="section-agent-reply-voice">Reply voice</label><select id="section-agent-reply-voice"><option value="auto">Automatic</option></select><button type="button" class="agent-replay" id="section-agent-voice-preview">Hear sample</button><output id="section-agent-voice-note" role="status"></output></div>
+      <label for="section-agent-cloud" id="section-agent-cloud-option" hidden><input id="section-agent-cloud" type="checkbox"> Send voice recordings to OpenAI if browser dictation fails</label>
+    </details>
+  </div>
+</aside></div></div><footer class="page-foot"><strong>B.C. Fishing Forecast</strong><a data-trip-route="home" href="index.html">Back to the fishing map</a></footer></body></html>
